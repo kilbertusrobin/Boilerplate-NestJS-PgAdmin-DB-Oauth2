@@ -1,0 +1,25 @@
+meta {
+  name: Delete User
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/users/:id
+  body: none
+  auth: bearer
+}
+
+params:path {
+  id: USER_ID_HERE
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Supprime un utilisateur par son ID.
+  Route protégée par JWT.
+  Attention: Cette action est irréversible!
+}

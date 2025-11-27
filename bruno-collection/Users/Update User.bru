@@ -1,0 +1,35 @@
+meta {
+  name: Update User
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/users/:id
+  body: json
+  auth: bearer
+}
+
+params:path {
+  id: USER_ID_HERE
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "email": "updated@example.com",
+    "isActive": true
+  }
+}
+
+docs {
+  Met à jour un utilisateur existant.
+  Route protégée par JWT.
+
+  Champs modifiables:
+  - email: nouvelle adresse email
+  - isActive: statut actif/inactif
+}

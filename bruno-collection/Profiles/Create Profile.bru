@@ -1,0 +1,35 @@
+meta {
+  name: Create Profile
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/profiles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "firstName": "John",
+    "lastName": "Doe",
+    "username": "johndoe",
+    "avatarUrl": "https://example.com/avatar.jpg"
+  }
+}
+
+docs {
+  Crée un nouveau profil pour l'utilisateur connecté.
+  Route protégée par JWT.
+
+  Tous les champs sont optionnels:
+  - firstName: prénom
+  - lastName: nom
+  - username: pseudo (unique)
+  - avatarUrl: URL de l'avatar
+}

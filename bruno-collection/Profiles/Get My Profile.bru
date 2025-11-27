@@ -1,0 +1,20 @@
+meta {
+  name: Get My Profile
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/profiles/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Récupère le profil de l'utilisateur actuellement connecté.
+  Route protégée par JWT.
+}

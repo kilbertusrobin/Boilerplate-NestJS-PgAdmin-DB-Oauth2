@@ -1,0 +1,24 @@
+meta {
+  name: Get User By ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/users/:id
+  body: none
+  auth: bearer
+}
+
+params:path {
+  id: USER_ID_HERE
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Récupère un utilisateur spécifique par son ID.
+  Route protégée par JWT.
+}

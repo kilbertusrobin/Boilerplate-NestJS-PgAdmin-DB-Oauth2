@@ -1,0 +1,20 @@
+meta {
+  name: Get All Profiles
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/profiles
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Récupère la liste de tous les profils.
+  Route protégée par JWT.
+}

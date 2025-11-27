@@ -1,0 +1,16 @@
+meta {
+  name: Google Login
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/auth/google
+  body: none
+  auth: none
+}
+
+docs {
+  Initie le flux d'authentification Google OAuth2.
+  Cette route redirige vers la page de connexion Google.
+}

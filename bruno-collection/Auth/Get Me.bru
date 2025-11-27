@@ -1,0 +1,20 @@
+meta {
+  name: Get Me
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Récupère les informations de l'utilisateur actuellement connecté.
+  Nécessite un token JWT valide.
+}

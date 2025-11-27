@@ -1,0 +1,39 @@
+meta {
+  name: Update Profile
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/profiles/:id
+  body: json
+  auth: bearer
+}
+
+params:path {
+  id: PROFILE_ID_HERE
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "username": "janesmith",
+    "avatarUrl": "https://example.com/new-avatar.jpg"
+  }
+}
+
+docs {
+  Met à jour un profil existant.
+  Route protégée par JWT.
+
+  Champs modifiables (tous optionnels):
+  - firstName: prénom
+  - lastName: nom
+  - username: pseudo (doit être unique)
+  - avatarUrl: URL de l'avatar
+}
